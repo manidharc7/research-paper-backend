@@ -1,0 +1,30 @@
+package com.researchhub.dto;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
+public class ReviewRequest {
+    
+    @NotBlank(message = "Feedback is required")
+    private String feedback;
+    
+    @Min(value = 1, message = "Rating must be at least 1")
+    @Max(value = 5, message = "Rating must be at most 5")
+    private Integer rating;
+    
+    // Constructors
+    public ReviewRequest() {}
+    
+    public ReviewRequest(String feedback, Integer rating) {
+        this.feedback = feedback;
+        this.rating = rating;
+    }
+    
+    // Getters and Setters
+    public String getFeedback() { return feedback; }
+    public void setFeedback(String feedback) { this.feedback = feedback; }
+    
+    public Integer getRating() { return rating; }
+    public void setRating(Integer rating) { this.rating = rating; }
+}
